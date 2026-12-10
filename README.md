@@ -23,6 +23,13 @@ Each entry in `sections` has a title, paragraph, and image list. Add, remove, or
 
 To include an image description, use an object such as `{"image": "kettle-at-night.png", "alt": "A kettle glows on a dark kitchen counter."}` in place of the filename.
 
+## Preserve a workshop submission
+
+A team can also submit a self-contained HTML page or a plain-text statement. Put the original file in its product folder and set `original` in `product.json` to its filename. Use `name`, `category`, `pitch`, and `hero` for the catalogue card. These entries do not require pricing or storefront sections.
+
+- [Cupid](products/cupid) publishes the submitted HTML byte for byte at the product URL. Its artwork and interactive demo are embedded in the file.
+- [Unplanned Obsolescence](products/unplanned-obsolescence) displays the paragraphs from the submitted text file and offers the original as a download. Its `gallery` lists the photographs that follow the statement, in display order.
+
 ## Add the collection photograph
 
 Drop a single image called `collection.jpg`, `collection.png`, or another supported `collection.<extension>` into `site/assets/`. It automatically replaces the illustrated placeholder on the homepage.

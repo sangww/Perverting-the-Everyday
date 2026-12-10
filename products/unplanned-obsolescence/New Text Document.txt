@@ -1,0 +1,7 @@
+Optical sensor-focused camera experiences catastrophic failure and is now unable to take photos. Through onboard processing it unilaterally makes the decision it still wants to complete its purpose even if it does so in a completely different way.
+
+Through 2 weeks of experimentation it eventually learns its flash is still functional and its microphone can record the sound and create a LIDAR-adjacent 3D scan of its surroundings, completing its original function, albeit in a completely unintended manner beyond the scope of its creation.
+
+A technological demonstration of overcoming unexpected problems and a psychological demonstration of the principle of emotional processing, reframing, and personal empowerment.
+
+What happens when the worse occurs? Will you rest in your new condition or find a way to reinterpret your life?

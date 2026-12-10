@@ -71,7 +71,15 @@ h2 { font-size: clamp(2rem, 5vw, 3.85rem); letter-spacing: -.055em; line-height:
 .stage h2 { font-family: Georgia, serif; font-weight: 400; margin-block: 8px 22px; }
 .stage-image { aspect-ratio: 16 / 9; object-fit: contain; background: var(--paper); border-radius: 16px; }
 .stage-image + .stage-image { margin-top: 16px; }
+.cropped-photo { display: block; width: 100%; height: auto; }
+.hero-image.cropped-photo { max-width: 900px; }
+.stage-image.cropped-photo { aspect-ratio: auto; background: transparent; border-radius: 0; }
 .stage-copy { max-width: 63ch; margin-top: 19px; font-size: clamp(1rem, 2vw, 1.2rem); line-height: 1.58; }
+.statement { max-width: 850px; padding-block: clamp(40px, 8vw, 88px); }
+.statement h1 { margin-block: 10px 32px; font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1; letter-spacing: -.055em; }
+.statement-image { width: auto; max-width: 100%; height: auto; margin-inline: auto; }
+.statement-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 16px; margin-block: 30px; }
+.statement .back { text-decoration: underline; }
 dialog { max-width: min(90vw, 440px); border: 0; border-radius: 20px; padding: 32px; color: var(--ink); }
 dialog::backdrop { background: #0008; }
 dialog h2, dialog p, dialog form { margin-bottom: 14px; }

@@ -1,0 +1,20 @@
+{
+  "name": "Unplanned Obsolescence — NAOS 003 (Failure Mode)",
+  "category": "Camera",
+  "pitch": ["What happens when the worse occurs?"],
+  "hero": {
+    "image": "IMG_0592.jpeg",
+    "alt": "Front view of the white camera with a cracked sensor and a loop of red and black wire."
+  },
+  "original": "New Text Document.txt",
+  "gallery": [
+    {
+      "image": "IMG_0593.jpeg",
+      "alt": "Three-quarter view showing the depth of the circular lens housing."
+    },
+    {
+      "image": "IMG_0594.jpeg",
+      "alt": "Rear view of the camera with a blank gray panel and the wire loop at its side."
+    }
+  ]
+}

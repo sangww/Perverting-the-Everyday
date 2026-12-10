@@ -1,0 +1,4 @@
+# Preserve the exact line endings supplied by workshop participants.
+products/cupid/Cupid.html -text
+products/nvidia-forever-bpus/product.json -text
+"products/unplanned-obsolescence/New Text Document.txt" -text

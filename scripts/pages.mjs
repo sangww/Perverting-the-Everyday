@@ -2,7 +2,14 @@ const escape = value => String(value).replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[character])
 
-function image(path, alt = '', className, lazy = false) {
+function image(path, alt = '', className, lazy = false, crop) {
+  if (crop) {
+    const [x, y, width, height] = crop
+    const label = alt ? `role="img" aria-label="${escape(alt)}"` : 'aria-hidden="true"'
+    return `<svg class="${className} cropped-photo" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" ${label}>
+      <svg width="${width}" height="${height}" viewBox="${x} ${y} ${width} ${height}" overflow="hidden"><image href="${escape(path)}"/></svg>
+    </svg>`
+  }
   return `<img class="${className}" src="${escape(path)}" alt="${escape(alt)}"${lazy ? ' loading="lazy"' : ''}>`
 }
 
@@ -29,7 +36,7 @@ function layout(title, description, base, header, content, script = '') {
 export function catalogue(products, collectionImage) {
   const cards = products.map(product => `
     <li><a class="card" href="./products/${product.slug}/">
-      ${image(`./products/${product.slug}/${product.hero.image}`, '', 'card-image', true)}
+      ${image(`./products/${product.slug}/${product.hero.image}`, '', 'card-image', true, product.hero.crop)}
       <div class="card-body"><div><p class="eyebrow">${escape(product.category)}</p><h3>${escape(product.name)}</h3>
       <p>${escape(product.pitch.join(' '))}</p></div><span aria-hidden="true">↗</span></div>
     </a></li>`).join('')
@@ -64,6 +71,23 @@ export function catalogue(products, collectionImage) {
     </div></section>`)
 }
 
+export function statementPage(product) {
+  const header = `<header class="top"><nav class="frame" aria-label="Archive">
+    <a class="back" href="../../#catalogue">‹ Catalogue</a>
+  </nav></header>`
+  const paragraphs = product.statement.trim().split(/\r?\n(?:[ \t]*\r?\n)+/)
+  return layout(`${product.name} · Perverting the Everyday`, product.pitch.join(' '), '../../', header, `
+    <article class="frame statement">
+      <header><p class="eyebrow">${escape(product.category)}</p><h1>${escape(product.name)}</h1></header>
+      ${image(`./${product.hero.image}`, product.hero.alt, 'statement-image')}
+      ${paragraphs.map(text => `<p class="stage-copy">${escape(text)}</p>`).join('\n')}
+      <div class="statement-gallery">${product.gallery.map(entry =>
+        image(`./${entry.image}`, entry.alt, 'statement-image', true)
+      ).join('\n')}</div>
+      <a class="back" href="./${encodeURIComponent(product.original)}" download>Download original text</a>
+    </article>`)
+}
+
 export function productPage(product) {
   const name = escape(product.name)
   const { sections } = product
@@ -76,7 +100,7 @@ export function productPage(product) {
       <p class="eyebrow">${escape(product.category)}${product.credit ? ` · ${escape(product.credit)}` : ''}</p>
       <h1 id="product-title">${name}</h1>
       <p class="pitch">${product.pitch.map(line => `<span>${escape(line)}</span>`).join('')}</p>
-      ${image(`./${product.hero.image}`, product.hero.alt, 'hero-image')}
+      ${image(`./${product.hero.image}`, product.hero.alt, 'hero-image', false, product.hero.crop)}
       <div class="order" id="order">
         <button class="buy" type="button" data-order>Order now</button>
         <p>From <strong>${escape(product.price)}</strong>${product.installment ? ` or ${escape(product.installment)}` : ''}</p>
@@ -91,7 +115,7 @@ export function productPage(product) {
         return `<section id="${section.id}" class="stage">
           <p class="eyebrow">${number}${section.label ? ` / ${escape(section.label)}` : ''}</p>
           <h2>${escape(section.title)}</h2>
-          ${section.images.map(entry => image(`./${entry.image}`, entry.alt, 'stage-image', true)).join('\n')}
+          ${section.images.map(entry => image(`./${entry.image}`, entry.alt, 'stage-image', true, entry.crop)).join('\n')}
           <p class="stage-copy">${escape(section.text)}</p>
         </section>`
       }).join('')}

@@ -1,0 +1,10 @@
+{
+  "name": "Cupid",
+  "category": "A little patch for big feelings",
+  "pitch": ["Put a tiny second heartbeat over your heart. Go about your day. See what gets to you."],
+  "hero": {
+    "image": "heart-patch.jpg",
+    "alt": "A woman wears the red fabric heart patch over her heart."
+  },
+  "original": "Cupid.html"
+}

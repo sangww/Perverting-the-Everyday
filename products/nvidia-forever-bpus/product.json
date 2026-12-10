@@ -1,0 +1,61 @@
+{
+  "name": "Nvidia Forever BPUs",
+  "credit": "Speculative concept, not an Nvidia product",
+  "category": "Brain Processing Unit",
+  "pitch": [
+    "Don’t die.",
+    "Earn credits for your family so you can provide forever."
+  ],
+  "price": "$9,999",
+  "hero": {
+    "image": "bpu-1.jpg",
+    "alt": "Render of a graphics card labeled RTX Synapse G1 with a glowing human brain in a glass chamber, dual fans and green lighting"
+  },
+  "sections": [
+    {
+      "title": "Nvidia has solved both.",
+      "images": [],
+      "text": "The two greatest problems facing humanity: 1. Lack of enterprise AI compute. 2. Death."
+    },
+    {
+      "title": "Meet the BPU.",
+      "images": [],
+      "text": "The RTX Synapse G1: a graphics card with a living brain at its center."
+    },
+    {
+      "title": "Racks of BPUs in the datacenter.",
+      "images": [
+        {
+          "image": "bpu-2.jpg",
+          "alt": "A long dark datacenter aisle lined with server racks, each holding brain-in-glass GPU cards with green accent lighting"
+        }
+      ],
+      "text": "A datacenter aisle filled with BPU cards."
+    },
+    {
+      "title": "Don’t die.",
+      "images": [],
+      "text": "Instead transform your brain into the latest AI datacenter chips. Earn credits for your family so you can provide forever."
+    },
+    {
+      "title": "AI compute is an asset class.",
+      "images": [],
+      "text": "And you can spend eternity generating it for world changing purposes. Your family will receive credits. You will experience bliss generating code, images, music and operating remote drones."
+    },
+    {
+      "title": "The process is easy.",
+      "images": [],
+      "text": "Sign up for a contract while living for your BPU to be seamlessly transferred to a cutting-edge bio-interface processing unit."
+    },
+    {
+      "title": "We’ll guide you through the process.",
+      "images": [
+        {
+          "image": "bpu-3.jpg",
+          "alt": "A family in black mourns beside a covered body in an Nvidia-branded facility, connected by tubing to a glass chamber holding a glowing brain"
+        }
+      ],
+      "text": "Our flagship funeral facilities and retail locations will guide you through the process. A flagship location: a family gathers as the transfer takes place. Locations will also host AI meetups and guidance on how to best prep yourself for transference."
+    }
+  ]
+}
